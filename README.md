@@ -1,184 +1,127 @@
 # Shajarat Al-Durr Restaurant
 
-## Project Overview
+A Django restaurant website for مطعم شجرة الدر: menu browsing, online ordering, table reservations and a contact form, with an Arabic RTL interface built on Bootstrap.
 
-Shajarat Al-Durr Restaurant is a modern Django-based restaurant website designed to showcase a premium dining experience, feature menu items, allow online orders, manage reservations, and collect visitor inquiries. The project combines a clean Arabic-inspired visual style with responsive layouts to provide a smooth user experience across desktop and mobile devices.
+## Demo
+
+[Watch the ordering flow demo (1:16, Google Drive)](https://drive.google.com/file/d/13ujlm-Htem0JVnhZGOfFSpsYEMHhlGHK/view) - no sign-in needed, plays in the browser or downloads as MP4.
+
+The recording walks through the home page, the menu, and placing an order end to end. It was captured on an earlier build of the site that was branded "Urban Bites" in English; the current code in this repository is the Arabic شجرة الدر version.
 
 ## Features
 
-- Modern restaurant website
-- Arabic RTL interface
-- Restaurant menu
-- Food details
-- Online order form
-- Table reservation
-- Contact form
-- Responsive design
-- User-friendly interface
+- Restaurant menu with categories and per-item detail pages
+- Online order form with an order confirmation page
+- Table reservation form
+- Contact form (messages stored in the database and visible in Django admin)
+- Gallery page
+- Arabic RTL layout, responsive on mobile
+- Django admin for menu items, orders, reservations and messages
 
 ## Technologies Used
 
-- Python
-- Django
-- HTML5
-- CSS3
-- JavaScript
-- SQLite / Database used by the project
-- Git & GitHub
+- Python 3 / Django 6
+- HTML5, CSS3, JavaScript
+- Bootstrap 5 and Bootstrap Icons
+- SQLite (default database)
+- python-dotenv for local settings
 
 ## Pages
 
-- Home
-- Menu
-- Order
-- Reservation
-- Contact
-- Gallery / About if available
+| URL | Page |
+| --- | --- |
+| `/` | Home |
+| `/menu/` | Menu list |
+| `/menu/<menu_item_id>/` | Menu item detail |
+| `/orders/place/` | Place order |
+| `/orders/<order_id>/confirmation/` | Order confirmation |
+| `/reserve/` | Reserve a table |
+| `/gallery/` | Gallery |
+| `/about/` | About |
+| `/contact/` | Contact |
+| `/admin/` | Django admin |
 
 ## Project Structure
 
 ```text
-project/
-├── cafeteria/
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
-│   ├── forms.py
-│   ├── migrations/
-│   ├── models.py
-│   ├── tests.py
-│   ├── urls.py
-│   └── views.py
-├── cafeteria_project/
-│   ├── __init__.py
-│   ├── asgi.py
+projectShajarat-Al-Durr-Restaurant/
+├── cafeteria/                 Django app
+│   ├── models.py              Category, MenuItem, Order, OrderItem, Reservation,
+│   │                          ContactMessage, Review, GalleryImage
+│   ├── views.py, forms.py, urls.py, admin.py
+│   └── migrations/
+├── cafeteria_project/         Project settings and root URLconf
 │   ├── settings.py
 │   ├── urls.py
-│   └── wsgi.py
-├── media/
-│   ├── README.txt
-│   ├── gallery_images/
-│   └── menu_images/
+│   ├── asgi.py, wsgi.py
+├── media/                     Uploaded images (gallery_images/, menu_images/)
 ├── static/
-│   ├── css/
-│   │   └── styles.css
-│   └── js/
-│       └── script.js
-├── templates/
-│   ├── about.html
-│   ├── base.html
-│   ├── contact.html
-│   ├── footer.html
-│   ├── gallery.html
-│   ├── home.html
-│   ├── menu_detail.html
-│   ├── menu_list.html
-│   ├── navbar.html
-│   ├── order_confirmation.html
-│   ├── place_order.html
-│   └── reserve_table.html
-├── .env.example
-├── .gitignore
-├── db.sqlite3
+│   ├── css/styles.css
+│   └── js/script.js
+├── templates/                 base, navbar, footer, home, menu_list, menu_detail,
+│                              place_order, order_confirmation, reserve_table,
+│                              about, contact, gallery
 ├── manage.py
-├── README.md
 ├── requirements.txt
-└── Project.zip      # a full copy of the project + the demo video (see below)
+├── README.md
+└── .gitignore
 ```
-
-## Demo video
-
-`Project.zip` is not junk: it holds a copy of this source tree and a screen recording of the site in use, `Place Your Order - Google Chrome 2026-08-05 18-35-39.mp4` (about 90 MB, too big to keep as a loose file in the repository). Unzip it to watch the demo of the ordering flow.
 
 ## Installation
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
-   cd Shajarat-Al-Durr-Restaurant
+   git clone https://github.com/MohamedNady235/projectShajarat-Al-Durr-Restaurant.git
+   cd projectShajarat-Al-Durr-Restaurant
    ```
+
 2. Create and activate a virtual environment:
    ```bash
    python -m venv venv
-   source venv/bin/activate   # Linux/macOS
-   venv\Scripts\activate      # Windows
+   source venv/bin/activate      # Linux / macOS
+   venv\Scripts\activate         # Windows
    ```
+
 3. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-4. Configure environment variables:
-   ```bash
-   copy .env.example .env
+
+4. Optional: create a `.env` file in the project root to override the defaults:
    ```
-   Then update the values inside `.env` as needed.
-5. Apply database migrations:
+   DJANGO_SECRET_KEY=your-secret-key
+   DJANGO_DEBUG=1
+   DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+   ```
+   The project runs without it, using a development secret key and `DEBUG=1`.
+
+5. Apply migrations:
    ```bash
    python manage.py migrate
    ```
-6. Run the development server:
+
+6. Create an admin user (optional, needed for `/admin/`):
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+7. Run the development server:
    ```bash
    python manage.py runserver
    ```
-
-## Virtual Environment
-
-To create a virtual environment in the project folder:
-
-```bash
-python -m venv venv
-```
-
-Activate it on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-Activate it on macOS/Linux:
-
-```bash
-source venv/bin/activate
-```
-
-## Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
+   Open http://127.0.0.1:8000/
 
 ## Database
 
-The project uses SQLite by default, which is configured in the Django settings file. To initialize the database:
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
-
-## Run the Project
-
-```bash
-python manage.py runserver
-```
-
-## Screenshots
-
-The project includes restaurant website pages such as the home page, menu, reservation, and contact sections. Add screenshots here after local testing:
-
-- home-page.png
-- menu-page.png
-- reservation-page.png
-- contact-page.png
+SQLite is the default, configured in `cafeteria_project/settings.py`. The database file is not committed: run `python manage.py migrate` after cloning to create it.
 
 ## Future Improvements
 
-- Add user authentication for admin and staff roles
-- Add online payment integration
-- Improve menu search and filtering
-- Add an admin dashboard for orders and reservations
-- Expand the gallery and blog sections
-- Support multilingual content management
+- User accounts for customers, so orders and reservations are tied to a profile
+- Online payment integration
+- Menu search and filtering
+- Kitchen-side dashboard for incoming orders
+- Multilingual content (Arabic / English)
 
 ## Author
 
