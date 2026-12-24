@@ -83,8 +83,12 @@ project/
 ├── manage.py
 ├── README.md
 ├── requirements.txt
-└── Project.zip
+└── Project.zip      # a full copy of the project + the demo video (see below)
 ```
+
+## Demo video
+
+`Project.zip` is not junk: it holds a copy of this source tree and a screen recording of the site in use, `Place Your Order - Google Chrome 2026-08-05 18-35-39.mp4` (about 90 MB, too big to keep as a loose file in the repository). Unzip it to watch the demo of the ordering flow.
 
 ## Installation
 
